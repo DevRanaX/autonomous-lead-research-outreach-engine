@@ -1,0 +1,473 @@
+{
+  "name": "Autonomous Lead Research & Personalized Outreach Engine",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Autonomous Outreach & Lead Onboarding Portal",
+        "formDescription": "Welcome to our Autonomous Lead Research & Personalized Outreach Portal! 🚀\n\nPlease take a moment to provide the core business details of your prospect above. Once submitted, our system will automatically register this lead into our secure central database, trigger our LangChain-powered AI model to analyze their industry pain points, and draft a hyper-personalized partnership proposal. The system will then dispatch the customized cold outreach email directly via Gmail and log the execution state in real-time. Thank you for utilizing our high-velocity automated growth engine!",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "placeholder": "Enter Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Business Email",
+              "fieldType": "email",
+              "placeholder": "Enter Business Email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company Name",
+              "placeholder": "Enter Company Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Target Industry",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "E-commerce"
+                  },
+                  {
+                    "option": "SaaS"
+                  },
+                  {
+                    "option": "Healthcare"
+                  },
+                  {
+                    "option": "Real Estate"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Goals",
+              "placeholder": "e.g., Low website traffic, scaling sales outreach, high customer support volume",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -480,
+        0
+      ],
+      "id": "6715613c-1caf-4d3a-92d4-44e434668001",
+      "name": "On form submission",
+      "webhookId": "690bfb77-9a34-4938-9a37-f7f815d423d0"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appa6qAwtbOliBXQY",
+          "mode": "list",
+          "cachedResultName": "Autonomous Lead Research & Personalized Outreach Engine",
+          "cachedResultUrl": "https://airtable.com/appa6qAwtbOliBXQY"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltJ84Sl64j4Yqv1",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appa6qAwtbOliBXQY/tbltJ84Sl64j4Yqv1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full Name": "={{ $json['Full Name'] }}",
+            "Business Email": "={{ $json['Business Email'] }}",
+            "Company Name": "={{ $json['Company Name'] }}",
+            "Target Industry": "={{ $json['Target Industry'] }}",
+            "Goal": "={{ $json.Goals }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Business Email",
+              "displayName": "Business Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Industry",
+              "displayName": "Target Industry",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "E-commerce",
+                  "value": "E-commerce"
+                },
+                {
+                  "name": "SaaS",
+                  "value": "SaaS"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Goal",
+              "displayName": "Goal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "c38bb22e-b932-409b-9c45-d2beeb37fb67",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "j9zgPGEVljcz5u4j",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an Elite B2B Enterprise Copywriter and Cold Outreach Specialist. Your sole task is to analyze the provided prospect data and craft a hyper-personalized, ultra-short, and highly engaging cold outreach email. \n\nHere is the prospect data captured from our system:\n- Lead Name: {{ $json.fields['Full Name'] }}\n- Business Email: {{ $json.fields['Business Email'] }}\n- Company Name: {{ $json.fields['Company Name'] }}\n- Target Industry: {{ $json.fields['Target Industry'] }}\n- Key Pain Point / Goal: {{ $json.fields.Goal }}\n\nCRITICAL COMPOSITION RULES:\n1. Subject Line: Must be under 5 words, casual, lowercase-friendly, and highly intriguing (e.g., \"quick question for {{ $json.fields['Full Name'] }}\", or \"ideas for {{ $json.fields['Company Name'] }}\"). Do not use generic buzzwords.\n2. Email Body (Strictly 3 to 4 sentences maximum):\n   - Sentence 1 (The Hook): Acknowledge their role at {{ $json.fields['Company Name'] }} and show you understand their specific space in the {{ $json.fields['Target Industry'] }} industry.\n   - Sentence 2 (The Pain Point): Directly address their primary challenge: \"{{ $json.fields.Goal }}\", showing subtle empathy.\n   - Sentence 3 (The Value Proposition): State a realistic, high-impact solution that we provide to solve this exact problem without sounding like a sales pitch.\n   - Sentence 4 (Low-Friction CTA): End with a casual, easy-to-answer question asking for a quick 5-minute chat next week.\n3. Tone: Confident, crisp, casual, and human. Avoid generic AI marketing jargon like \"In today's fast-paced world\", \"synergy\", \"revolutionize\", or \"hope this email finds you well\".\n\nOUTPUT FORMAT:\nYour output must follow this exact schema below. Do not add any conversational filler, greetings, or explanations before or after the output.\n\nSUBJECT: [Insert Subject Line Here]\nBODY:\nHi {{ $json.fields['Full Name'] }},\n\n[Insert 3-4 Sentence Email Body Here]\n\nBest,\n[Your Name/Agency]\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "604a01f4-e5b3-4f2a-9550-57cbb92d085a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        208
+      ],
+      "id": "0fd84dcc-231f-45b0-8576-044eb0e2db82",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "0Z19j3CXRtQ2QCdx",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Create a record').item.json.fields['Business Email'] }}",
+        "subject": "={{ $json.output.split('\\n')[0].replace('SUBJECT:', '').trim() }}",
+        "emailType": "text",
+        "message": "={{ $json.output.substring($json.output.indexOf('BODY:') + 5).trim() }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        0
+      ],
+      "id": "0c51dfb2-1fe0-42cb-929e-82abedcf42ab",
+      "name": "Send a message",
+      "webhookId": "58b05434-8b44-46ee-80ff-9d002f3f3d88",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TxSXj7TfydXGhQr5",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appa6qAwtbOliBXQY",
+          "mode": "list",
+          "cachedResultName": "Autonomous Lead Research & Personalized Outreach Engine",
+          "cachedResultUrl": "https://airtable.com/appa6qAwtbOliBXQY"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbltJ84Sl64j4Yqv1",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appa6qAwtbOliBXQY/tbltJ84Sl64j4Yqv1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Create a record').item.json.id }}",
+            "Generated Pitch": "={{ $('AI Agent').item.json.output }}",
+            "Status": "Emailed"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Business Email",
+              "displayName": "Business Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Target Industry",
+              "displayName": "Target Industry",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "E-commerce",
+                  "value": "E-commerce"
+                },
+                {
+                  "name": "SaaS",
+                  "value": "SaaS"
+                },
+                {
+                  "name": "Healthcare",
+                  "value": "Healthcare"
+                },
+                {
+                  "name": "Real Estate",
+                  "value": "Real Estate"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Goal",
+              "displayName": "Goal",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Generated Pitch",
+              "displayName": "Generated Pitch",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        0
+      ],
+      "id": "1f888845-c28f-4f11-8dda-e9a946b6db71",
+      "name": "Update record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "j9zgPGEVljcz5u4j",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ecd71e9d-9f89-4140-8e31-10a30224d243",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0411cbd218bf28bf51e91e1427809da8e77d537e96aa8dcbc85359e8dfdb6ee7"
+  },
+  "nodeGroups": [],
+  "id": "eWtBiSEL4EV5CaiQ",
+  "tags": []
+}
